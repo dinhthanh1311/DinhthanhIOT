@@ -51,7 +51,7 @@ void checkAndControlLights() {
   int lightValue = analogRead(LDR_PIN);
   Blynk.virtualWrite(V0, lightValue); 
 
-  // Logic: Trời sáng (> NGUONG_SANG) -> BẬT đèn
+  // Logic: Trời sáng (> NGUONG_SANG) -> Tắt đèn
   if (lightValue > NGUONG_SANG) {
     if (!denHien_trangThai) { 
       denHien_trangThai = true;
@@ -59,7 +59,7 @@ void checkAndControlLights() {
       Blynk.virtualWrite(V1, 1); 
     }
   } else {
-    // Trời tối (<= NGUONG_SANG) -> TẮT đèn
+    // Trời tối (<= NGUONG_SANG) -> BẬTBẬT đèn
     if (denHien_trangThai) { 
       denHien_trangThai = false;
       digitalWrite(LED_HIENT, LOW); 
